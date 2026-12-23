@@ -56,7 +56,7 @@ const en = {
     family_shops: "Online shops",
     family_booking: "Booking and ordering",
     family_apps: "Mobile apps",
-    family_first: "First website",
+    family_showcase: "Showcase websites",
     link_site: "Visit website",
     badge_thesis: "Thesis · 16/20",
     badge_progress: "In progress",
@@ -67,6 +67,8 @@ const en = {
     p5_desc: "Website for a nail salon in Grand-Bassam: free time slots calculated live, customer accounts, automatic emails and management with three roles.",
     p6_desc: "Ordering website for a restaurant in Abidjan: menu, cart, order tracking, push notifications and an admin area.",
     p7_desc: "Handbag shop that can be installed on a phone: price and color filters, cart and grouped orders on WhatsApp.",
+    p8_desc: "Shop for a Nigerian streetwear brand: catalog by collection, cart, delivery prices by state and orders confirmed on WhatsApp.",
+    p9_desc: "Website for a business school in Abidjan: one page per program, campus life, blog and applications sent on WhatsApp.",
     link_code: "View code",
 
     // Contact

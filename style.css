@@ -187,19 +187,18 @@ h1, h2, h3, h4 {
 .home-social { display: flex; gap: 22px; margin-top: 30px; font-size: 1.7rem; }
 .home-social a:hover { transform: translateY(-3px); }
 
-/* Les raccourcis : 4 sites avec leur capture, puis 3 cases simples */
+/* Les raccourcis : 6 sites avec leur capture, puis 3 cases simples */
 .home-index {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: 1fr 1fr 96px;
 }
 
 .tile {
     position: relative;
-    grid-column: span 2;                /* 3 cases par ligne */
     display: flex;
     align-items: flex-end;
-    padding: 16px 20px;
+    padding: 16px;
     background: var(--bg);
     color: var(--btn);
     font-family: var(--title);
@@ -209,18 +208,17 @@ h1, h2, h3, h4 {
 }
 
 .tile-site {
-    grid-column: span 3;                /* 2 cases par ligne */
     align-items: flex-start;
     min-height: 240px;
-    font-size: 1.35rem;
+    font-size: 1.1rem;
 }
 
 /* La capture dépasse en bas à droite de la case, et monte au survol */
 .tile-site img {
     position: absolute;
     top: 74px;
-    left: 20px;
-    width: 125%;
+    left: 16px;
+    width: 150%;
     max-width: none;
     height: calc(100% - 58px);          /* descend jusqu'en bas de la case, même au survol */
     object-fit: cover;
@@ -321,10 +319,12 @@ h1, h2, h3, h4 {
 /* Les couleurs de chaque projet : --bg fond, --text texte, --btn titre et bouton */
 .c-sea       { --bg: #8a1248; --text: #ffffff; --btn: #ffd3e6; --btn-text: #6d0b37; }
 .c-nubdi     { --bg: #e6dccf; --text: #2a2522; --btn: #2a2522; --btn-text: #ffffff; }
+.c-pluto     { --bg: #2c2054; --text: #ffffff; --btn: #cbbcff; --btn-text: #20163f; }
 .c-onglissim { --bg: #0f4a35; --text: #ffffff; --btn: #f0d58c; --btn-text: #0b3325; }
 .c-ebaskoua  { --bg: #5a0a10; --text: #ffffff; --btn: #efc56e; --btn-text: #430509; }
 .c-hec       { --bg: #bcd2f7; --text: #14294f; --btn: #17336b; --btn-text: #ffffff; }
 .c-electro   { --bg: #fbdc86; --text: #33264f; --btn: #54398c; --btn-text: #ffffff; }
+.c-hec-bietry { --bg: #dcecf8; --text: #0a2350; --btn: #b3191f; --btn-text: #ffffff; }
 .c-burger    { --bg: #1e1c2c; --text: #ffffff; --btn: #ff9440; --btn-text: #1e1c2c; }
 
 /* ===== SECTIONS SIMPLES ===== */
@@ -690,8 +690,9 @@ a.contact-item:hover p { text-decoration: underline; }
 @media (max-width: 640px) {
     .home-content { padding-block: 44px; }
     .cv-link { display: flex; }
-    .tile { padding: 14px; font-size: 0.85rem; }
-    .tile-site { min-height: 170px; font-size: 1.05rem; }
+    .home-index { grid-template-columns: repeat(6, 1fr); }
+    .tile { grid-column: span 2; padding: 12px 10px; font-size: 0.78rem; }
+    .tile-site { grid-column: span 3; padding: 14px; min-height: 170px; font-size: 1.05rem; }
     .tile-site img { top: 66px; left: 14px; }
 
     .about-intro { grid-template-columns: 1fr; }
