@@ -11,19 +11,19 @@ const en = {
     nav_contact: "Contact",
 
     // Accueil
-    home_hello: "👋 Hello, I'm",
     home_title: "Web & Mobile Developer",
-    home_text: "Software Engineering student, I build websites and mobile apps with HTML, CSS, JavaScript, PHP and Flutter/Firebase. Based in Ibadan, Nigeria.",
+    home_text: "Software Engineering graduate, I build online shops, booking websites and mobile apps with JavaScript, PHP, Next.js and Flutter/Firebase. Based in Ibadan, Nigeria.",
+    cv_title: "My CV",
+    cv_hint: "Open the PDF, 1 page",
     home_btn_projects: "View my projects",
     home_btn_contact: "Contact me",
 
     // À propos
-    about_tag: "About",
     about_heading: "Who am I?",
     about_p1: "I'm a passionate developer with a degree in Computer Science (Software Engineering) from HEC Biétry (Abidjan). I love turning an idea into a real application that is useful and pleasant to use.",
-    about_p2: "Now based in Ibadan, I'm continuing my web development training at NIIT while building ELECTROMANIA, the e-commerce app for my own shop. I speak French and English fluently.",
+    about_p2: "Now based in Ibadan, I'm continuing my web development training at NIIT while building ELECTROMANIA, the e-commerce app for my own shop, and websites for businesses in Abidjan and Grand-Bassam. I speak French and English fluently.",
     stat_years: "Years studying computer science",
-    stat_projects: "Projects completed",
+    stat_projects: "Projects showcased",
     stat_thesis: "Final thesis grade",
     edu_title: "Education",
     edu1_title: "Web Development Training",
@@ -38,7 +38,6 @@ const en = {
     exp2_text: "Sales, store management and online sales (during school holidays).",
 
     // Compétences
-    skills_tag: "Skills",
     skills_heading: "My toolbox",
     lvl_strong: "Proficient",
     lvl_mid: "Intermediate",
@@ -46,31 +45,33 @@ const en = {
     skills_back: "Back-end & Data",
     skills_tools: "Mobile & Tools",
     soft_title: "Strengths",
-    soft_1: "🇫🇷 French (native)",
-    soft_2: "🇬🇧 Fluent English",
-    soft_3: "🤝 Customer relations & sales",
-    soft_4: "📦 Store management",
-    soft_5: "🔄 FR ↔ EN interpreting",
+    soft_1: "French (native)",
+    soft_2: "Fluent English",
+    soft_3: "Customer relations & sales",
+    soft_4: "Store management",
+    soft_5: "French-English interpreting",
 
     // Projets
-    projects_tag: "Projects",
-    projects_heading: "What I've built",
+    projects_heading: "My projects",
+    family_shops: "Online shops",
+    family_booking: "Booking and ordering",
+    family_apps: "Mobile apps",
+    family_first: "First website",
+    link_site: "Visit website",
     badge_thesis: "Thesis · 16/20",
     badge_progress: "In progress",
-    badge_done: "Completed",
-    type_mobile: "Mobile app",
-    type_ecommerce: "Mobile e-commerce",
-    type_web: "Website",
     p1_desc: "University app for HEC Biétry: real-time messaging, push notifications targeted by role, level and field of study, class schedule, and different access depending on the profile (student, teacher, administration).",
     p2_desc: "E-commerce app for my own shop (phones, tablets, accessories): catalog, cart, cash on delivery and an admin area to manage products and orders.",
     p3_desc: "Responsive showcase website for a burger restaurant: menu, services, JavaScript mobile menu and custom illustrations.",
-    link_code: "Code",
-    link_demo: "Demo",
+    p4_desc: "Electronics and accessories shop in Treichville: searchable catalog, wholesale and retail prices, customer accounts and a management area.",
+    p5_desc: "Website for a nail salon in Grand-Bassam: free time slots calculated live, customer accounts, automatic emails and management with three roles.",
+    p6_desc: "Ordering website for a restaurant in Abidjan: menu, cart, order tracking, push notifications and an admin area.",
+    p7_desc: "Handbag shop that can be installed on a phone: price and color filters, cart and grouped orders on WhatsApp.",
+    link_code: "View code",
 
     // Contact
-    contact_tag: "Contact",
     contact_heading: "Let's work together",
-    contact_intro: "I'm looking for an internship or a junior developer position, on-site in Ibadan or remote. Feel free to reach out!",
+    contact_intro: "I'm looking for an internship, a first job or freelance projects, on-site in Ibadan or remote. Feel free to reach out!",
     contact_location: "Location",
     form_name: "Your name",
     form_email: "Your email",
@@ -79,7 +80,8 @@ const en = {
     form_send: "Send message",
 
     // Footer
-    footer_rights: "All rights reserved."
+    footer_rights: "All rights reserved.",
+    footer_credit: "Website by"
 };
 
 
@@ -98,6 +100,12 @@ document.querySelectorAll('[data-i18n]').forEach(el => {
 document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.dataset.i18nPh;                // data-i18n-ph → dataset.i18nPh
     if (!(key in fr)) fr[key] = el.placeholder;
+});
+
+// Les libellés pour lecteurs d'écran (boutons sans texte)
+document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    const key = el.dataset.i18nLabel;
+    if (!(key in fr)) fr[key] = el.getAttribute('aria-label');
 });
 
 const translations = { fr: fr, en: en };
@@ -123,6 +131,15 @@ function setLanguage(lang) {
         const key = el.dataset.i18nPh;
         if (dict[key]) el.placeholder = dict[key];
     });
+
+    // Remplace chaque libellé pour lecteurs d'écran
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+        const key = el.dataset.i18nLabel;
+        if (dict[key]) el.setAttribute('aria-label', dict[key]);
+    });
+
+    // Le CV s'ouvre dans la langue choisie
+    document.querySelector('#cv-link').href = 'cv/CV-Rohees-SUBERU-' + lang.toUpperCase() + '.pdf';
 
     // Met à jour la langue de la page et le titre de l'onglet
     document.documentElement.lang = lang;
@@ -163,8 +180,9 @@ const navbar = document.querySelector('.navbar');
 
 // Ouvrir / fermer
 menuIcon.addEventListener('click', () => {
-    navbar.classList.toggle('active');
-    menuIcon.classList.toggle('bx-x');            // ☰ devient ✕
+    const isOpen = navbar.classList.toggle('active');
+    menuIcon.classList.toggle('bx-x', isOpen);    // ☰ devient ✕
+    menuIcon.setAttribute('aria-expanded', isOpen);   // pour les lecteurs d'écran
 });
 
 // Fermer quand on clique sur un lien du menu
@@ -172,6 +190,7 @@ document.querySelectorAll('.navbar a').forEach(link => {
     link.addEventListener('click', () => {
         navbar.classList.remove('active');
         menuIcon.classList.remove('bx-x');
+        menuIcon.setAttribute('aria-expanded', 'false');
     });
 });
 
@@ -183,58 +202,28 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 
 /* =========================================================
-   6. APPARITION DES ÉLÉMENTS AU SCROLL
+   6. LES CAPTURES GLISSENT EN PLACE AU SCROLL
    ========================================================= */
+const projects = document.querySelectorAll('.project');
+const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// La liste des éléments à animer (même sélecteurs qu'en CSS)
-const revealSelectors = [
-    '.home-content',
-    '.home-img',
-    '.section-title',
-    '.about-intro',
-    '.stat',
-    '.timeline',
-    '.skills-legend',
-    '.skill-card',
-    '.soft-skills',
-    '.project-card',
-    '.contact-info',
-    '.contact-form'
-];
+// Sans animation demandée, les captures sont déjà à leur place
+if (!lessMotion) {
+    projects.forEach(project => project.classList.add('away'));
 
-const revealElements = document.querySelectorAll(revealSelectors.join(','));
-
-// On ajoute la classe "reveal" (état invisible) à chacun
-revealElements.forEach(el => el.classList.add('reveal'));
-
-// Petit décalage pour les éléments d'une même rangée (effet « cascade »)
-document.querySelectorAll('.stat, .skill-card, .project-card').forEach(el => {
-    const index = [...el.parentElement.children].indexOf(el);   // position : 0, 1, 2…
-    el.style.transitionDelay = (index * 0.15) + 's';             // 0s, 0.15s, 0.3s…
-});
-
-// L'observateur : il prévient quand un élément entre dans l'écran
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const el = entry.target;
-            el.classList.add('visible');
-
-            // Une fois l'animation finie, on nettoie
-            // (sinon les effets :hover des cartes seraient lents)
-            el.addEventListener('transitionend', () => {
-                el.classList.remove('reveal', 'visible');
-                el.style.transitionDelay = '';
-            }, { once: true });
-
-            revealObserver.unobserve(el);   // on n'anime qu'une seule fois
-        }
+    const projectObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('away');
+                projectObserver.unobserve(entry.target);   // une seule fois
+            }
+        });
+    }, {
+        threshold: 0.2      // 20 % de la bande est visible
     });
-}, {
-    threshold: 0.15     // déclenche quand 15 % de l'élément est visible
-});
 
-revealElements.forEach(el => revealObserver.observe(el));
+    projects.forEach(project => projectObserver.observe(project));
+}
 
 
 /* =========================================================
