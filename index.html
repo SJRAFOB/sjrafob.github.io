@@ -19,6 +19,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
     <!-- integrity : le navigateur refuse le fichier s'il a été modifié -->
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous">
@@ -38,6 +39,10 @@
         </nav>
 
         <div class="header-actions">
+            <button type="button" class="theme-btn" id="theme-btn" aria-label="Mode sombre" aria-pressed="false" data-i18n-label="theme_label">
+                <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6z"/></svg>
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            </button>
             <button class="lang-btn" id="lang-btn">EN</button>
             <button type="button" class="bx bx-menu" id="menu-icon" aria-label="Menu" aria-expanded="false"></button>
         </div>
@@ -111,25 +116,41 @@
     <section class="projects" id="projects">
         <div class="projects-title">
             <h2 data-i18n="projects_heading">Mes projets</h2>
+
+            <div class="filters" role="group" aria-label="Filtrer les projets" data-i18n-label="filter_label">
+                <button type="button" class="filter" data-filter="all" aria-pressed="true" data-i18n="filter_all">Tous</button>
+                <button type="button" class="filter" data-filter="shops" aria-pressed="false" data-i18n="family_shops">Boutiques en ligne</button>
+                <button type="button" class="filter" data-filter="booking" aria-pressed="false" data-i18n="family_booking">Réservation et commande</button>
+                <button type="button" class="filter" data-filter="apps" aria-pressed="false" data-i18n="family_apps">Applications mobiles</button>
+                <button type="button" class="filter" data-filter="showcase" aria-pressed="false" data-i18n="family_showcase">Sites vitrines</button>
+            </div>
         </div>
 
-        <h3 class="family" data-i18n="family_shops">Boutiques en ligne</h3>
+        <h3 class="family" data-family="shops" data-i18n="family_shops">Boutiques en ligne</h3>
 
         <!-- S.E.A -->
-        <article class="project c-sea" id="sea">
+        <article class="project c-sea" data-family="shops" id="sea">
             <div class="project-text">
                 <h4>S.E.A</h4>
                 <p class="project-desc" data-i18n="p4_desc">Boutique d'électronique et d'accessoires à Treichville : catalogue avec recherche, prix de gros et de détail, comptes clients et espace de gestion.</p>
                 <p class="project-tags">Next.js, TypeScript, Supabase, Tailwind CSS</p>
                 <div class="project-links">
                     <a href="https://semiea.netlify.app/" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link_site">Voir le site</a>
+                    <a href="projets/sea.html" class="btn btn-outline" data-i18n="link_detail">Découvrir le projet</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/sea.webp" width="1600" height="1000" loading="lazy" alt="Site S.E.A">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/sea.webp">
+                    <img class="project-shot shot-long" src="img/sea.webp" width="1600" height="1000" loading="lazy" alt="Site S.E.A">
+                </picture>
+                <img class="project-mobile" src="img/mobile/sea.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
         <!-- NUB DI -->
-        <article class="project c-nubdi flip" id="nubdi">
+        <article class="project c-nubdi flip" data-family="shops" id="nubdi">
             <div class="project-text">
                 <h4>NUB DI</h4>
                 <p class="project-desc" data-i18n="p7_desc">Boutique de sacs à main installable sur téléphone : filtres par prix et couleur, panier et commande groupée sur WhatsApp.</p>
@@ -139,11 +160,18 @@
                     <a href="https://github.com/SJRAFOB/nubdi" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="link_code">Voir le code</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/nubdi.webp" width="1600" height="1000" loading="lazy" alt="Site NUB DI">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/nubdi.webp">
+                    <img class="project-shot shot-long" src="img/nubdi.webp" width="1600" height="1000" loading="lazy" alt="Site NUB DI">
+                </picture>
+                <img class="project-mobile" src="img/mobile/nubdi.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
         <!-- Pluto Astethics -->
-        <article class="project c-pluto" id="pluto">
+        <article class="project c-pluto" data-family="shops" id="pluto">
             <div class="project-text">
                 <h4>Pluto Astethics</h4>
                 <p class="project-desc" data-i18n="p8_desc">Boutique d'une marque de streetwear nigériane : catalogue par collection, panier, tarifs de livraison par État et commande confirmée sur WhatsApp.</p>
@@ -152,26 +180,41 @@
                     <a href="https://pluto-astethics.plutoastethics.workers.dev/" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link_site">Voir le site</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/pluto.webp" width="1600" height="1000" loading="lazy" alt="Site Pluto Astethics">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/pluto.webp">
+                    <img class="project-shot shot-long" src="img/pluto.webp" width="1600" height="1000" loading="lazy" alt="Site Pluto Astethics">
+                </picture>
+                <img class="project-mobile" src="img/mobile/pluto.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
-        <h3 class="family" data-i18n="family_booking">Réservation et commande</h3>
+        <h3 class="family" data-family="booking" data-i18n="family_booking">Réservation et commande</h3>
 
         <!-- Onglissim Nails -->
-        <article class="project c-onglissim" id="onglissim">
+        <article class="project c-onglissim" data-family="booking" id="onglissim">
             <div class="project-text">
                 <h4>Onglissim Nails</h4>
                 <p class="project-desc" data-i18n="p5_desc">Site d'un salon de Grand-Bassam : créneaux libres calculés en direct, comptes clientes, e-mails automatiques et gestion à trois rôles.</p>
                 <p class="project-tags">PHP, MySQL, JavaScript</p>
                 <div class="project-links">
                     <a href="https://onglissimnails.com" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link_site">Voir le site</a>
+                    <a href="projets/onglissim.html" class="btn btn-outline" data-i18n="link_detail">Découvrir le projet</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/onglissim.webp" width="1600" height="1000" loading="lazy" alt="Site Onglissim Nails">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/onglissim.webp">
+                    <img class="project-shot shot-long" src="img/onglissim.webp" width="1600" height="1000" loading="lazy" alt="Site Onglissim Nails">
+                </picture>
+                <img class="project-mobile" src="img/mobile/onglissim.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
         <!-- Ebaskoua Food Lab -->
-        <article class="project c-ebaskoua flip" id="ebaskoua">
+        <article class="project c-ebaskoua flip" data-family="booking" id="ebaskoua">
             <div class="project-text">
                 <h4>Ebaskoua Food Lab</h4>
                 <p class="project-desc" data-i18n="p6_desc">Site de commande pour un restaurant d'Abidjan : carte, panier, suivi de commande, notifications push et espace d'administration.</p>
@@ -180,13 +223,20 @@
                     <a href="https://ebaskoua-food-lab.vercel.app" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link_site">Voir le site</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/ebaskoua.webp" width="1600" height="1000" loading="lazy" alt="Site Ebaskoua Food Lab">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/ebaskoua.webp">
+                    <img class="project-shot shot-long" src="img/ebaskoua.webp" width="1600" height="1000" loading="lazy" alt="Site Ebaskoua Food Lab">
+                </picture>
+                <img class="project-mobile" src="img/mobile/ebaskoua.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
-        <h3 class="family" data-i18n="family_apps">Applications mobiles</h3>
+        <h3 class="family" data-family="apps" data-i18n="family_apps">Applications mobiles</h3>
 
         <!-- HEC Connect -->
-        <article class="project c-hec" id="hec">
+        <article class="project c-hec" data-family="apps" id="hec">
             <div class="project-text">
                 <h4>HEC Connect</h4>
                 <p class="project-status" data-i18n="badge_thesis">Mémoire · 16/20</p>
@@ -194,13 +244,14 @@
                 <p class="project-tags">Flutter, Firebase, Firestore, FCM, Cloudinary</p>
                 <div class="project-links">
                     <a href="https://github.com/SJRAFOB/hec_connect" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link_code">Voir le code</a>
+                    <a href="projets/hec-connect.html" class="btn btn-outline" data-i18n="link_detail">Découvrir le projet</a>
                 </div>
             </div>
             <div class="project-phone"><img src="img/hec-connect.webp" width="640" height="1428" loading="lazy" alt="Application HEC Connect"></div>
         </article>
 
         <!-- ELECTROMANIA -->
-        <article class="project c-electro flip" id="electro">
+        <article class="project c-electro flip" data-family="apps" id="electro">
             <div class="project-text">
                 <h4>ELECTROMANIA</h4>
                 <p class="project-status" data-i18n="badge_progress">En cours</p>
@@ -210,10 +261,10 @@
             <div class="project-phone"><img src="img/electromania.webp" width="640" height="1428" loading="lazy" alt="Application ELECTROMANIA"></div>
         </article>
 
-        <h3 class="family" data-i18n="family_showcase">Sites vitrines</h3>
+        <h3 class="family" data-family="showcase" data-i18n="family_showcase">Sites vitrines</h3>
 
         <!-- HEC Biétry -->
-        <article class="project c-hec-bietry" id="hec-bietry">
+        <article class="project c-hec-bietry" data-family="showcase" id="hec-bietry">
             <div class="project-text">
                 <h4>HEC Biétry</h4>
                 <p class="project-desc" data-i18n="p9_desc">Site d'une école supérieure d'Abidjan : une page par filière, vie du campus, blog et candidature envoyée sur WhatsApp.</p>
@@ -223,11 +274,18 @@
                     <a href="https://github.com/SJRAFOB/hec_bietry" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="link_code">Voir le code</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/hec-bietry.webp" width="1600" height="1000" loading="lazy" alt="Site HEC Biétry">
+            <div class="project-shots">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/hec-bietry.webp">
+                    <img class="project-shot shot-long" src="img/hec-bietry.webp" width="1600" height="1000" loading="lazy" alt="Site HEC Biétry">
+                </picture>
+                <img class="project-mobile" src="img/mobile/hec-bietry.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
 
         <!-- Burger Guy -->
-        <article class="project c-burger flip" id="burger">
+        <article class="project c-burger flip" data-family="showcase" id="burger">
             <div class="project-text">
                 <h4>Burger Guy</h4>
                 <p class="project-desc" data-i18n="p3_desc">Site vitrine responsive pour un restaurant de burgers : menu, services, menu mobile en JavaScript et illustrations sur mesure.</p>
@@ -237,11 +295,46 @@
                     <a href="https://github.com/SJRAFOB/burger-guy" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="link_code">Voir le code</a>
                 </div>
             </div>
-            <img class="project-shot" src="img/burger-guy.webp" width="1600" height="748" loading="lazy" alt="Site Burger Guy">
+            <div class="project-shots">
+                <img class="project-shot" src="img/burger-guy.webp" width="1600" height="748" loading="lazy" alt="Site Burger Guy">
+                <img class="project-mobile" src="img/mobile/burger.webp" width="400" height="820" loading="lazy" alt="">
+            </div>
         </article>
     </section>
 
-<!-- ===== À PROPOS ===== -->
+<!-- ===== SERVICES ===== -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2 data-i18n="services_heading">Ce que je peux faire pour vous</h2>
+        </div>
+
+        <ul class="service-list">
+            <li>
+                <h3 data-i18n="s1_title">Une boutique en ligne</h3>
+                <p data-i18n="s1_text">Vos produits, vos prix, un panier et des commandes que vous gérez vous-même.</p>
+                <a href="#sea"><span data-i18n="service_example">Exemple :</span> S.E.A</a>
+            </li>
+            <li>
+                <h3 data-i18n="s2_title">Un site de réservation</h3>
+                <p data-i18n="s2_text">Vos clients choisissent une heure libre, vous recevez la demande.</p>
+                <a href="#onglissim"><span data-i18n="service_example">Exemple :</span> Onglissim Nails</a>
+            </li>
+            <li>
+                <h3 data-i18n="s3_title">Une application mobile</h3>
+                <p data-i18n="s3_text">Comptes, messagerie et notifications, avec Flutter et Firebase.</p>
+                <a href="#hec"><span data-i18n="service_example">Exemple :</span> HEC Connect</a>
+            </li>
+            <li>
+                <h3 data-i18n="s4_title">Un site vitrine</h3>
+                <p data-i18n="s4_text">Votre activité présentée clairement, sur téléphone comme sur ordinateur.</p>
+                <a href="#hec-bietry"><span data-i18n="service_example">Exemple :</span> HEC Biétry</a>
+            </li>
+        </ul>
+
+        <a href="https://wa.me/2348060789922" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="services_btn">Parler de votre projet sur WhatsApp</a>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
     <section class="about" id="about">
         <div class="section-title">
             <h2 data-i18n="about_heading">Qui suis-je ?</h2>
@@ -353,7 +446,7 @@
                     <li><i class="bx bxl-html5"></i> HTML5 <span class="level level-strong" data-i18n="lvl_strong">Maîtrisé</span></li>
                     <li><i class="bx bxl-css3"></i> CSS3 <span class="level level-strong" data-i18n="lvl_strong">Maîtrisé</span></li>
                     <li><i class="bx bx-mobile-alt"></i> Responsive Design <span class="level level-strong" data-i18n="lvl_strong">Maîtrisé</span></li>
-                    <li><i class="bx bxl-javascript"></i> JavaScript <span class="level level-learning" data-i18n="lvl_learning">En apprentissage</span></li>
+                    <li><i class="bx bxl-javascript"></i> JavaScript <span class="level level-mid" data-i18n="lvl_mid">Intermédiaire</span></li>
                     <li><i class="bx bxl-typescript"></i> TypeScript <span class="level level-learning" data-i18n="lvl_learning">En apprentissage</span></li>
                     <li><i class="bx bxl-react"></i> React / Next.js <span class="level level-learning" data-i18n="lvl_learning">En apprentissage</span></li>
                 </ul>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEC Connect | Rohees SUBERU</title>
+    <meta name="description" content="Comment j'ai créé HEC Connect, l'application mobile de mon mémoire de licence, notée 16/20.">
+    <meta name="author" content="SJRAFOB">
+    <link rel="canonical" href="https://sjrafob.github.io/projets/hec-connect.html">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sjrafob.github.io/projets/hec-connect.html">
+    <meta property="og:title" content="HEC Connect | Rohees SUBERU">
+    <meta property="og:description" content="Comment j'ai créé HEC Connect, l'application mobile de mon mémoire de licence, notée 16/20.">
+    <meta property="og:image" content="https://sjrafob.github.io/img/apercu.jpg">
+
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+    <!-- L'anglais est écrit dans data-en, à côté du texte français (voir projet.js) -->
+    <header class="header">
+        <a href="../index.html" class="logo">Rohees</a>
+        <div class="header-actions">
+            <a href="../index.html#projects" class="back-link" data-en="All projects">Tous les projets</a>
+            <button type="button" class="theme-btn" id="theme-btn" aria-label="Mode sombre" aria-pressed="false" data-en-label="Dark mode">
+                <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6z"/></svg>
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            </button>
+            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== PRÉSENTATION ===== -->
+        <section class="case-hero c-hec case-phone">
+            <div class="case-intro">
+                <h1>HEC Connect</h1>
+                <p class="case-lead" data-en="Mobile app for HEC Biétry school: announcements, class schedules and messaging.">Application mobile de l'école HEC Biétry : annonces, emplois du temps et messagerie.</p>
+                <div class="project-links">
+                    <a href="https://github.com/SJRAFOB/hec_connect" class="btn btn-primary" target="_blank" rel="noopener" data-en="View code">Voir le code</a>
+                </div>
+            </div>
+            <img class="case-shot" src="../img/hec-connect.webp" width="640" height="1428" alt="Choix du portail dans HEC Connect" data-en-alt="Choosing a portal in HEC Connect">
+        </section>
+
+        <!-- ===== EN BREF ===== -->
+        <dl class="case-facts">
+            <div>
+                <dt data-en="My role">Mon rôle</dt>
+                <dd data-en="Design and development, final thesis project">Conception et développement, projet de mémoire</dd>
+            </div>
+            <div>
+                <dt data-en="Year">Année</dt>
+                <dd data-en="2026">2026</dd>
+            </div>
+            <div>
+                <dt data-en="Tools">Outils</dt>
+                <dd data-en="Flutter, Dart, Firebase, Node.js">Flutter, Dart, Firebase, Node.js</dd>
+            </div>
+        </dl>
+
+        <!-- ===== LE PROJET ===== -->
+        <section class="case-row">
+            <h2 data-en="The need">Le besoin</h2>
+            <p data-en="Bring announcements, class schedules and conversations between students, teachers and staff into one place, with each person seeing only what concerns them.">Réunir au même endroit les annonces, les emplois du temps et les échanges entre étudiants, enseignants et administration, avec pour chacun seulement ce qui le concerne.</p>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="What I built">Ce que j'ai fait</h2>
+            <ul class="case-list">
+                <li data-en="A different space for each role: student, teacher, staff and administration">Un espace différent pour chaque rôle : étudiant, enseignant, staff et administration</li>
+                <li data-en="Announcements by category: general, exam, event, urgent">Des annonces par catégorie : général, examen, événement, urgent</li>
+                <li data-en="A class schedule shown as a list or a grid">Un emploi du temps en liste ou en grille</li>
+                <li data-en="Real-time messaging with photos, videos and voice messages">Une messagerie en temps réel, avec photos, vidéos et messages vocaux</li>
+                <li data-en="Statistics and account management for the administration">Des statistiques et la gestion des comptes pour l'administration</li>
+            </ul>
+        </section>
+
+        <!-- ===== CAPTURES ===== -->
+        <section class="case-gallery case-gallery-phone">
+            <figure>
+                <img src="../img/projets/hec-annonces.webp" width="600" height="1300" loading="lazy" alt="">
+                <figcaption data-en="Announcements">Les annonces</figcaption>
+            </figure>
+            <figure>
+                <img src="../img/projets/hec-emploi-du-temps.webp" width="600" height="1300" loading="lazy" alt="">
+                <figcaption data-en="The class schedule">L'emploi du temps</figcaption>
+            </figure>
+            <figure>
+                <img src="../img/projets/hec-nouvelle-annonce.webp" width="600" height="1300" loading="lazy" alt="">
+                <figcaption data-en="Posting an announcement">Publier une annonce</figcaption>
+            </figure>
+            <figure>
+                <img src="../img/projets/hec-statistiques.webp" width="600" height="1300" loading="lazy" alt="">
+                <figcaption data-en="Statistics">Les statistiques</figcaption>
+            </figure>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="Each notification reaches the right people">Chaque notification va aux bonnes personnes</h2>
+            <p data-en="The author picks the audience: the whole school, a role, a level or a field of study. A small Node.js server then sends the notification to that audience only.">Celui qui publie choisit son public : toute l'école, un rôle, un niveau ou une filière. Un petit serveur Node.js envoie ensuite la notification à ce public seulement.</p>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="Today">Aujourd'hui</h2>
+            <p data-en="I presented the app for my Bachelor's thesis in Software Engineering, graded 16/20.">J'ai présenté l'application pour mon mémoire de Licence Informatique Génie Logiciel, noté 16/20.</p>
+        </section>
+
+        <!-- ===== PROJET SUIVANT ===== -->
+        <a href="sea.html" class="case-next c-sea">
+            <span data-en="Next project">Projet suivant</span>
+            <strong>S.E.A</strong>
+        </a>
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="logo">Rohees</a>
+        <a href="../index.html#contact" class="btn case-contact" data-en="Contact me">Me contacter</a>
+        <p class="footer-copy">© <span id="year">2026</span> Rohees SUBERU. <span data-en="All rights reserved.">Tous droits réservés.</span></p>
+        <p class="footer-credit">
+            <span data-en="Website by">Site réalisé par</span>
+            <a href="https://sjrafob.github.io" target="_blank" rel="noopener">SJRAFOB</a>
+        </p>
+    </footer>
+
+    <script src="projet.js"></script>
+</body>
+</html>

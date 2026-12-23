@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onglissim Nails | Rohees SUBERU</title>
+    <meta name="description" content="Comment j'ai créé le site d'Onglissim Nails : rendez-vous en ligne, comptes clientes et espace salon.">
+    <meta name="author" content="SJRAFOB">
+    <link rel="canonical" href="https://sjrafob.github.io/projets/onglissim.html">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sjrafob.github.io/projets/onglissim.html">
+    <meta property="og:title" content="Onglissim Nails | Rohees SUBERU">
+    <meta property="og:description" content="Comment j'ai créé le site d'Onglissim Nails : rendez-vous en ligne, comptes clientes et espace salon.">
+    <meta property="og:image" content="https://sjrafob.github.io/img/apercu.jpg">
+
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+    <!-- L'anglais est écrit dans data-en, à côté du texte français (voir projet.js) -->
+    <header class="header">
+        <a href="../index.html" class="logo">Rohees</a>
+        <div class="header-actions">
+            <a href="../index.html#projects" class="back-link" data-en="All projects">Tous les projets</a>
+            <button type="button" class="theme-btn" id="theme-btn" aria-label="Mode sombre" aria-pressed="false" data-en-label="Dark mode">
+                <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6z"/></svg>
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            </button>
+            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== PRÉSENTATION ===== -->
+        <section class="case-hero c-onglissim">
+            <div class="case-intro">
+                <h1>Onglissim Nails</h1>
+                <p class="case-lead" data-en="Website and online booking for a nail salon in Grand-Bassam.">Site et rendez-vous en ligne d'un salon d'ongles de Grand-Bassam.</p>
+                <div class="project-links">
+                    <a href="https://onglissimnails.com" class="btn btn-primary" target="_blank" rel="noopener" data-en="Visit website">Voir le site</a>
+                </div>
+            </div>
+            <img class="case-shot" src="../img/onglissim.webp" width="1600" height="1000" alt="Accueil d'Onglissim Nails" data-en-alt="Onglissim Nails home page">
+        </section>
+
+        <!-- ===== EN BREF ===== -->
+        <dl class="case-facts">
+            <div>
+                <dt data-en="My role">Mon rôle</dt>
+                <dd data-en="Design and development">Conception et développement</dd>
+            </div>
+            <div>
+                <dt data-en="Year">Année</dt>
+                <dd data-en="2026">2026</dd>
+            </div>
+            <div>
+                <dt data-en="Tools">Outils</dt>
+                <dd data-en="PHP, MySQL, JavaScript">PHP, MySQL, JavaScript</dd>
+            </div>
+        </dl>
+
+        <!-- ===== LE PROJET ===== -->
+        <section class="case-row">
+            <h2 data-en="The need">Le besoin</h2>
+            <p data-en="The salon has two locations and also offers home visits. It needed to show its work, and let customers book without landing on a time that is already taken.">Le salon a deux adresses et se déplace aussi à domicile. Il fallait montrer les réalisations, puis permettre aux clientes de réserver sans tomber sur une heure déjà prise.</p>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="What I built">Ce que j'ai fait</h2>
+            <ul class="case-list">
+                <li data-en="Online booking, by location and by service">La prise de rendez-vous en ligne, par lieu et par prestation</li>
+                <li data-en="Automatic emails for the customer and the salon">Des e-mails automatiques pour la cliente et pour le salon</li>
+                <li data-en="Customer accounts">Un compte cliente</li>
+                <li data-en="A photo and video gallery with filters">Une galerie de photos et de vidéos, avec des filtres</li>
+                <li data-en="A salon area: schedule, prices, customers, reviews, closing days and statistics">Un espace salon : planning, tarifs, clientes, avis, fermetures et statistiques</li>
+                <li data-en="Three access levels: owner, manager and employee">Trois niveaux d'accès : PDG, gérante et employée</li>
+            </ul>
+        </section>
+
+        <!-- ===== CAPTURES ===== -->
+        <section class="case-gallery">
+            <figure>
+                <img src="../img/projets/onglissim-rendez-vous.webp" width="1600" height="1000" loading="lazy" alt="">
+                <figcaption data-en="The booking form">Le formulaire de rendez-vous</figcaption>
+            </figure>
+            <figure>
+                <img src="../img/projets/onglissim-galerie.webp" width="1600" height="1000" loading="lazy" alt="">
+                <figcaption data-en="The gallery and its filters">La galerie et ses filtres</figcaption>
+            </figure>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="Only times that are really free are offered">Seules les heures vraiment libres sont proposées</h2>
+            <p data-en="When a customer picks a date, the website checks opening hours, closing days, then existing appointments. It also takes into account how many customers each salon can receive at the same time.">Quand la cliente choisit une date, le site regarde les horaires du salon, les jours de fermeture, puis les rendez-vous déjà pris. Il tient aussi compte du nombre de clientes que chaque salon peut recevoir en même temps.</p>
+        </section>
+
+        <section class="case-row">
+            <h2 data-en="Today">Aujourd'hui</h2>
+            <p data-en="The website has been live since November 2026. A second version came out in December, with a new look and press-on nails.">Le site est en ligne depuis novembre 2026. Une deuxième version est sortie en décembre, avec un nouveau style et les ongles press-on.</p>
+        </section>
+
+        <!-- ===== PROJET SUIVANT ===== -->
+        <a href="hec-connect.html" class="case-next c-hec">
+            <span data-en="Next project">Projet suivant</span>
+            <strong>HEC Connect</strong>
+        </a>
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="logo">Rohees</a>
+        <a href="../index.html#contact" class="btn case-contact" data-en="Contact me">Me contacter</a>
+        <p class="footer-copy">© <span id="year">2026</span> Rohees SUBERU. <span data-en="All rights reserved.">Tous droits réservés.</span></p>
+        <p class="footer-credit">
+            <span data-en="Website by">Site réalisé par</span>
+            <a href="https://sjrafob.github.io" target="_blank" rel="noopener">SJRAFOB</a>
+        </p>
+    </footer>
+
+    <script src="projet.js"></script>
+</body>
+</html>

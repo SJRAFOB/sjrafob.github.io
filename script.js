@@ -9,6 +9,7 @@ const en = {
     nav_skills: "Skills",
     nav_projects: "Projects",
     nav_contact: "Contact",
+    theme_label: "Dark mode",
 
     // Accueil
     home_title: "Web & Mobile Developer",
@@ -70,6 +71,22 @@ const en = {
     p8_desc: "Shop for a Nigerian streetwear brand: catalog by collection, cart, delivery prices by state and orders confirmed on WhatsApp.",
     p9_desc: "Website for a business school in Abidjan: one page per program, campus life, blog and applications sent on WhatsApp.",
     link_code: "View code",
+    link_detail: "Read the case study",
+    filter_label: "Filter projects",
+    filter_all: "All",
+
+    // Services
+    services_heading: "What I can do for you",
+    s1_title: "An online shop",
+    s1_text: "Your products, your prices, a cart, and orders you manage yourself.",
+    s2_title: "A booking website",
+    s2_text: "Your customers pick a free time, and you receive the request.",
+    s3_title: "A mobile app",
+    s3_text: "Accounts, messaging and notifications, with Flutter and Firebase.",
+    s4_title: "A showcase website",
+    s4_text: "Your business presented clearly, on phone and computer.",
+    service_example: "Example:",
+    services_btn: "Discuss your project on WhatsApp",
 
     // Contact
     contact_heading: "Let's work together",
@@ -260,3 +277,28 @@ const sectionObserver = new IntersectionObserver((entries) => {
 });
 
 sections.forEach(section => sectionObserver.observe(section));
+
+
+/* =========================================================
+   9. FILTRES DE PROJETS
+   ========================================================= */
+const filters = document.querySelectorAll('.filter');
+const families = document.querySelectorAll('[data-family]');     // titres et projets
+
+function showFamily(name) {
+    families.forEach(el => {
+        el.hidden = name !== 'all' && el.dataset.family !== name;
+    });
+    filters.forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === name);
+    });
+}
+
+filters.forEach(btn => {
+    btn.addEventListener('click', () => showFamily(btn.dataset.filter));
+});
+
+// Un raccourci peut viser un projet caché : on réaffiche tout avant d'y aller
+document.querySelectorAll('.home-index a, .service-list a').forEach(link => {
+    link.addEventListener('click', () => showFamily('all'));
+});

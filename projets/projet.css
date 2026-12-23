@@ -1,0 +1,124 @@
+/* ===== PAGES DÉTAILLÉES (en plus de style.css) ===== */
+.back-link { font-weight: 600; color: var(--accent); }
+.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ===== PRÉSENTATION : la bande a la couleur du projet ===== */
+.case-hero {
+    display: grid;
+    grid-template-columns: 1fr 56vw;
+    align-items: center;
+    min-height: min(88vh, 860px);
+    padding-top: 68px;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.case-intro { padding: 56px 48px 56px var(--side); }
+
+.case-intro h1 {
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--btn);
+}
+
+.case-lead { max-width: 34ch; margin-top: 20px; font-size: 1.25rem; }
+
+.case-shot { width: 100%; height: auto; border-radius: 14px 0 0 14px; }
+
+.case-phone .case-shot {
+    align-self: end;
+    justify-self: center;
+    width: min(330px, 70%);
+    height: min(72vh, 660px);
+    margin-top: 48px;
+    object-fit: cover;
+    object-position: top;
+    border: 9px solid #0c1222;
+    border-bottom: none;
+    border-radius: 40px 40px 0 0;
+}
+
+/* ===== EN BREF ===== */
+.case-facts {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 1.4fr;
+    gap: 32px;
+    padding: 40px var(--side);
+    background: var(--soft);
+}
+
+.case-facts dt { color: var(--ink-light); }
+.case-facts dd { font-size: 1.1rem; font-weight: 600; }
+
+/* ===== TEXTE : titre à gauche, contenu à droite ===== */
+.case-row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 24px 56px;
+    padding: 72px var(--side) 0;
+}
+
+.case-row h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; color: var(--accent); }
+.case-row p { max-width: 62ch; font-size: 1.12rem; }
+
+.case-list { font-size: 1.12rem; }
+.case-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.case-list li:first-child { padding-top: 0; }
+.case-list li:last-child { border-bottom: none; }
+
+/* ===== CAPTURES ===== */
+.case-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 72px max(3vw, calc((100vw - 1400px) / 2)) 0;
+}
+
+.case-gallery img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.case-gallery figcaption { margin-top: 10px; color: var(--ink-light); }
+
+.case-gallery-phone { grid-template-columns: repeat(4, 1fr); padding-inline: var(--side); }
+.case-gallery-phone img { border: 5px solid #0c1222; border-radius: 26px; }
+
+/* ===== PROJET SUIVANT ===== */
+.case-next {
+    display: block;
+    margin-top: 96px;
+    padding: 56px var(--side);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.case-next strong {
+    display: block;
+    font-family: var(--title);
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--btn);
+}
+
+.case-next:hover strong { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
+.case-next:focus-visible { outline-offset: -8px; }
+
+.case-contact { --btn: #ffffff; --btn-text: var(--night); color: var(--white); }
+.case-contact:hover { background: var(--white); color: var(--night); }
+
+/* ===== TABLETTE ET TÉLÉPHONE ===== */
+@media (max-width: 900px) {
+    .case-hero { grid-template-columns: 1fr; min-height: 0; }
+    .case-intro { padding: 56px var(--side) 36px; }
+    .case-shot { width: 95vw; margin: 0 0 56px auto; }
+    .case-phone .case-shot { height: 480px; margin: 0 auto; }
+    .case-row { grid-template-columns: 1fr; padding-top: 56px; }
+    .case-gallery-phone { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+    .case-facts { grid-template-columns: 1fr; gap: 18px; }
+    .case-gallery { grid-template-columns: 1fr; padding-inline: var(--side); }
+    .case-gallery-phone { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+    .case-gallery-phone img { border-width: 3px; border-radius: 16px; }
+}
