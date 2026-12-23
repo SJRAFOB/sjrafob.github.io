@@ -296,7 +296,11 @@
                 </div>
             </div>
             <div class="project-shots">
-                <img class="project-shot" src="img/burger-guy.webp" width="1600" height="748" loading="lazy" alt="Site Burger Guy">
+                <picture>
+                    <!-- Avec une souris : la page entière, qui défile au survol -->
+                    <source media="(hover: hover) and (min-width: 901px)" srcset="img/long/burger-guy.webp">
+                    <img class="project-shot shot-long" src="img/burger-guy.webp" width="1600" height="1000" loading="lazy" alt="Site Burger Guy">
+                </picture>
                 <img class="project-mobile" src="img/mobile/burger.webp" width="400" height="820" loading="lazy" alt="">
             </div>
         </article>
