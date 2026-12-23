@@ -27,7 +27,7 @@
 <body>
 
     <!-- ===== EN-TÊTE ===== -->
-    <header class="header">
+    <header class="header over-sky">
         <a href="#home" class="logo">Rohees</a>
 
         <nav class="navbar">
@@ -48,68 +48,126 @@
         </div>
     </header>
 
-    <!-- ===== ACCUEIL ===== -->
+    <!-- ===== ACCUEIL : UNE RUE, UNE BOUTIQUE PAR PROJET ===== -->
     <section class="home" id="home">
         <div class="home-content">
             <h1>Rohees SUBERU</h1>
-            <h2 data-i18n="home_title">Développeur Web & Mobile</h2>
-            <p class="home-text" data-i18n="home_text">
-                Diplômé en Génie Logiciel, je crée des boutiques en ligne, des sites de
-                réservation et des applications mobiles avec JavaScript, PHP, Next.js et
-                Flutter/Firebase. Basé à Ibadan, Nigeria.
-            </p>
-
-            <!-- Mon CV : le lien change avec la langue (voir script.js) -->
-            <a href="cv/CV-Rohees-SUBERU-FR.pdf" class="cv-link" id="cv-link" target="_blank" rel="noopener">
-                <i class="bx bxs-file-pdf" aria-hidden="true"></i>
-                <span>
-                    <strong data-i18n="cv_title">Mon CV</strong>
-                    <span data-i18n="cv_hint">Ouvrir le PDF, 1 page</span>
-                </span>
-            </a>
-
-            <div class="home-buttons">
-                <a href="#projects" class="btn btn-outline" data-i18n="home_btn_projects">Voir mes projets</a>
-                <a href="#contact" class="btn btn-outline" data-i18n="home_btn_contact">Me contacter</a>
+            <div>
+                <h2 data-i18n="home_title">Développeur Web & Mobile</h2>
+                <p class="home-text" data-i18n="home_text">
+                    Je crée des boutiques en ligne, des sites de réservation et des applications
+                    mobiles pour les commerces. Diplômé en Génie Logiciel, basé à Ibadan, Nigeria.
+                </p>
             </div>
 
+            <!-- Le lien du CV change avec la langue (voir script.js) -->
+            <div class="home-buttons">
+                <a href="#projects" class="btn btn-primary" data-i18n="home_btn_projects">Voir mes projets</a>
+                <a href="cv/CV-Rohees-SUBERU-FR.pdf" class="btn btn-outline cv-link" id="cv-link" target="_blank" rel="noopener" data-i18n="cv_title">Mon CV</a>
+                <a href="#contact" class="btn btn-outline" data-i18n="home_btn_contact">Me contacter</a>
+            </div>
+        </div>
+
+        <!-- La rue défile de gauche à droite. Toits : arch, step, gable (plat par défaut) -->
+        <nav class="home-index" id="street" aria-label="Projets" data-i18n-label="nav_projects">
+            <a href="#sea" class="shop c-sea">
+                <span class="shop-sign">S.E.A</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/sea.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#onglissim" class="shop arch c-onglissim">
+                <span class="shop-sign">Onglissim Nails</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/onglissim.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#nubdi" class="shop step c-nubdi">
+                <span class="shop-sign">NUB DI</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/nubdi.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#ebaskoua" class="shop c-ebaskoua">
+                <span class="shop-sign">Ebaskoua Food Lab</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/ebaskoua.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#pluto" class="shop step c-pluto">
+                <span class="shop-sign">Pluto Astethics</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/pluto.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#hec-bietry" class="shop gable c-hec-bietry">
+                <span class="shop-sign">HEC Biétry</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/hec-bietry.webp" width="1280" height="800" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#hec" class="shop gable c-hec">
+                <span class="shop-sign">HEC Connect</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/hec-connect.webp" width="640" height="1428" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag">16/20</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#electro" class="shop c-electro">
+                <span class="shop-sign">ELECTROMANIA</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/electromania.webp" width="640" height="1428" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag shop-tag-wip" data-i18n="shop_wip">En travaux</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#burger" class="shop arch c-burger">
+                <span class="shop-sign">Burger Guy</span>
+                <span class="shop-awning"></span>
+                <span class="shop-front">
+                    <span class="shop-window"><img src="img/burger-guy.webp" width="1600" height="1000" alt=""></span>
+                    <span class="shop-door"><span class="shop-tag" data-i18n="shop_open">Ouvert</span></span>
+                </span>
+                <span class="shop-shutter"></span>
+            </a>
+            <a href="#contact" class="shop shop-free">
+                <span class="shop-sign" data-i18n="shop_free">Et la vôtre ?</span>
+                <span class="shop-closed"><span data-i18n="shop_free_text">Votre commerce peut ouvrir ici</span></span>
+            </a>
+        </nav>
+
+        <div class="pavement">
             <div class="home-social">
                 <a href="https://github.com/SJRAFOB" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
                 <a href="https://www.linkedin.com/in/suberu-junior-183b07447" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
                 <a href="https://wa.me/2348060789922" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
             </div>
+            <div class="walk">
+                <button type="button" id="walk-back" data-i18n="walk_back" disabled>Reculer</button>
+                <button type="button" id="walk-on" data-i18n="walk_on">Avancer dans la rue</button>
+            </div>
         </div>
-
-        <!-- Raccourcis : une case par projet, à sa couleur -->
-        <nav class="home-index" aria-label="Projets" data-i18n-label="nav_projects">
-            <a href="#sea" class="tile tile-site c-sea">
-                <span>S.E.A</span>
-                <img src="img/sea.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#onglissim" class="tile tile-site c-onglissim">
-                <span>Onglissim Nails</span>
-                <img src="img/onglissim.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#ebaskoua" class="tile tile-site c-ebaskoua">
-                <span>Ebaskoua Food Lab</span>
-                <img src="img/ebaskoua.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#nubdi" class="tile tile-site c-nubdi">
-                <span>NUB DI</span>
-                <img src="img/nubdi.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#pluto" class="tile tile-site c-pluto">
-                <span>Pluto Astethics</span>
-                <img src="img/pluto.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#hec-bietry" class="tile tile-site c-hec-bietry">
-                <span>HEC Biétry</span>
-                <img src="img/hec-bietry.webp" width="1280" height="800" alt="">
-            </a>
-            <a href="#hec" class="tile c-hec"><span>HEC Connect</span></a>
-            <a href="#electro" class="tile c-electro"><span>ELECTROMANIA</span></a>
-            <a href="#burger" class="tile c-burger"><span>Burger Guy</span></a>
-        </nav>
     </section>
 
     <!-- ===== PROJETS : UNE BANDE PAR PROJET ===== -->
@@ -358,6 +416,7 @@
                 ma propre boutique, et des sites pour des commerces d'Abidjan et de
                 Grand-Bassam. Je parle couramment français et anglais.
             </p>
+            <a href="cv/CV-Rohees-SUBERU-FR.pdf" class="btn btn-primary cv-link" target="_blank" rel="noopener" data-i18n="about_cv">Voir mon CV (PDF, 1 page)</a>
             </div>
         </div>
 

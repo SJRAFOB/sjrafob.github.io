@@ -161,115 +161,254 @@ h1, h2, h3, h4 {
 .btn-primary:hover { background: transparent; color: var(--btn, var(--accent)); }
 .btn-outline:hover { background: var(--btn, var(--accent)); color: var(--btn-text, var(--on-accent)); }
 
-/* ===== ACCUEIL : nom et CV à gauche, raccourcis des projets à droite ===== */
+/* ===== ACCUEIL : le ciel, la rue et le trottoir ===== */
+.home,
+.over-sky {
+    --sky: #1f3fae;
+    --ground: #142a78;
+}
+
+[data-theme="dark"] .home,
+[data-theme="dark"] .over-sky {
+    --sky: #090e24;
+    --ground: #04071a;
+}
+
+/* En haut de la page, l'en-tête a la couleur du ciel */
+.over-sky:not(.scrolled) { background: var(--sky); color: var(--white); }
+.over-sky:not(.scrolled) .lang-btn,
+.over-sky:not(.scrolled) .theme-btn { color: var(--ink); }
+.over-sky:not(.scrolled) .lang-btn:hover,
+.over-sky:not(.scrolled) .theme-btn:hover { background: var(--white); color: var(--blue); }
+
+@media (min-width: 901px) {
+    .over-sky:not(.scrolled) .navbar a { color: var(--white); }
+    .over-sky:not(.scrolled) .navbar a:hover,
+    .over-sky:not(.scrolled) .navbar a.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+}
+
 .home {
     --btn: #ffffff;
     --btn-text: var(--blue);
-    min-height: min(100vh, 900px);
+    min-height: min(100svh, 1000px);
     padding-top: 68px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--blue);
+    display: flex;
+    flex-direction: column;
+    background: var(--sky);
     color: var(--white);
 }
 
 .home-content {
-    align-self: center;
-    padding: 56px 48px 56px var(--side);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: min(2vh, 20px) 56px;
+    padding: min(3vh, 36px) var(--side) 0;
 }
 
 .home-content h1 {
-    font-size: clamp(2.9rem, 6.6vw, 5.6rem);
+    grid-column: 1 / -1;
+    font-size: clamp(3rem, min(8.4vw, 14vh), 8.4rem);
     font-weight: 900;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     line-height: 0.95;
 }
 
-.home-content h2 {
-    margin-top: 18px;
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
-    font-weight: 700;
-}
+.home-content h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 700; }
 
-.home-text {
-    max-width: 48ch;
-    margin: 18px 0 28px;
-    font-size: 1.08rem;
-}
-
-/* Le CV : l'élément le plus visible après le nom */
-.cv-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 18px;
-    padding: 16px 34px 16px 22px;
-    background: var(--white);
-    color: var(--blue);
-    border-radius: 6px;
-    line-height: 1.3;
-}
-
-.cv-link i { font-size: 3.2rem; }
-
-.cv-link strong {
-    display: block;
-    font-family: var(--title);
-    font-size: 2rem;
-    font-weight: 900;
-    line-height: 1.1;
-}
-
-.cv-link:hover strong { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 5px; }
+.home-text { max-width: 52ch; margin-top: 8px; font-size: 1.08rem; }
 
 .home-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.home-social { display: flex; gap: 22px; margin-top: 30px; font-size: 1.7rem; }
-.home-social a:hover { transform: translateY(-3px); }
-
-/* Les raccourcis : 6 sites avec leur capture, puis 3 cases simples */
+/* Toutes les mesures des boutiques sont en em : elles suivent la hauteur de l'écran */
 .home-index {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 1fr 1fr 96px;
-}
-
-.tile {
-    position: relative;
+    margin-top: auto;
+    padding: 1.8em var(--side) 0;
     display: flex;
     align-items: flex-end;
-    padding: 16px;
+    font-size: clamp(11px, 1.85vh, 17px);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 var(--side);
+    scrollbar-width: none;              /* boutons et doigt pour avancer */
+}
+
+.home-index::-webkit-scrollbar { display: none; }
+
+.shop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 17em;
+    height: 21.8em;
     background: var(--bg);
     color: var(--btn);
+    scroll-snap-align: start;
+}
+
+.shop:focus-visible { outline-offset: -6px; z-index: 1; }
+
+/* Les toits */
+.shop.arch { height: 24em; border-radius: 8.5em 8.5em 0 0; }
+.shop.step { height: 23.4em; }
+.shop.gable { height: 21.2em; }
+
+.shop.step::before,
+.shop.gable::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 1px);
+    background: inherit;
+}
+
+.shop.step::before { left: 22%; right: 22%; height: 1.2em; }
+.shop.gable::before { left: 0; right: 0; height: 3.2em; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+
+.shop-sign {
+    margin-top: auto;
+    height: 3.3em;
+    padding: 0 0.6em;
+    display: grid;
+    place-items: center;
     font-family: var(--title);
+    font-size: 1.42em;
     font-weight: 800;
-    line-height: 1.15;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-align: center;
+}
+
+.shop:hover .shop-sign { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+/* Le store : 10 bandes, chacune finie par un arrondi */
+.shop-awning {
+    position: relative;
+    z-index: 2;
+    height: 2.75em;
+    margin: 0 0.5em;
+    background: repeating-linear-gradient(90deg, var(--btn) 0 1.6em, #ffffff 1.6em 3.2em);
+    -webkit-mask: radial-gradient(circle 0.8em at 0.8em 1.95em, #000 97%, transparent) 0 0 / 1.6em 100%, linear-gradient(#000 0 0) 0 0 / 100% 1.95em no-repeat;
+    mask: radial-gradient(circle 0.8em at 0.8em 1.95em, #000 97%, transparent) 0 0 / 1.6em 100%, linear-gradient(#000 0 0) 0 0 / 100% 1.95em no-repeat;
+    transform-origin: top;
+    transition: transform 0.3s ease-out;
+}
+
+.shop:hover .shop-awning,
+.shop:focus-visible .shop-awning { transform: scaleY(0.6); }
+
+.shop-front {
+    height: 12.4em;
+    margin: -0.7em 1.1em 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6em;
+}
+
+.shop-window {
+    flex: 1;
+    min-width: 0;
+    height: 10.8em;
+    margin-bottom: 1.6em;
+    border: 0.3em solid var(--btn);
     overflow: hidden;
 }
 
-.tile-site {
-    align-items: flex-start;
-    min-height: 240px;
-    font-size: 1.1rem;
+.shop-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+.shop-door {
+    position: relative;
+    flex: 0 0 3.8em;
+    height: 10.6em;
+    background: var(--btn);
 }
 
-/* La capture dépasse en bas à droite de la case, et monte au survol */
-.tile-site img {
+/* La vitre, puis la poignée */
+.shop-door::before { content: ""; position: absolute; inset: 0.55em 0.55em 3.8em; background: var(--bg); }
+.shop-door::after { content: ""; position: absolute; right: 0.5em; bottom: 2.6em; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--bg); }
+
+.shop-tag {
     position: absolute;
-    top: 74px;
-    left: 16px;
-    width: 150%;
-    max-width: none;
-    height: calc(100% - 58px);          /* descend jusqu'en bas de la case, même au survol */
-    object-fit: cover;
-    object-position: 0 0;
-    border-radius: 8px 0 0 0;
-    transition: transform 0.35s ease-out;
+    z-index: 1;
+    top: 2.6em;
+    left: 50%;
+    padding: 0.15em 0.4em;
+    background: #ffffff;
+    color: #16203f;
+    font-size: 0.8em;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transform: translateX(-50%) rotate(-4deg);
 }
 
-.tile-site:hover img { transform: translateY(-14px); }
-.tile:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.tile:focus-visible { outline-offset: -6px; z-index: 1; }
+.shop-tag-wip { background: #ffd45c; }
+
+/* Le rideau métallique : baissé avec .closed (voir script.js) */
+.shop-shutter {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0.5em 0;
+    height: 12.4em;
+    background: repeating-linear-gradient(#c9d2ee 0 0.8em, #aab6de 0.8em 1em);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.7s ease-in-out var(--wait, 0s);
+}
+
+.shop.closed .shop-shutter { transform: none; }
+
+/* La dernière boutique attend un client */
+.shop-free { --bg: #f3f5fc; --btn: #1f3fae; }
+
+.shop-closed {
+    height: 14.4em;
+    margin: 0 1.1em;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(#c9d2ee 0 0.8em, #aab6de 0.8em 1em);
+}
+
+.shop-closed span {
+    max-width: 9.4em;
+    padding: 0.6em 0.8em;
+    background: #ffd45c;
+    color: #142a78;
+    font-family: var(--title);
+    font-size: 1.1em;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease-out;
+}
+
+.shop-free:hover .shop-closed span { transform: none; }
+
+/* La nuit : portes et vitrines éclairées */
+[data-theme="dark"] .shop-window,
+[data-theme="dark"] .shop-door { box-shadow: 0 0 2em 0.2em rgba(255, 212, 120, 0.45); }
+[data-theme="dark"] .shop-door::before { background: #ffe2a0; }
+[data-theme="dark"] .shop.c-burger { --bg: #2b2840; }
+
+.pavement {
+    min-height: 54px;
+    padding: 0 var(--side);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--ground);
+}
+
+.home-social { display: flex; gap: 22px; font-size: 1.6rem; }
+.home-social a:hover { transform: translateY(-3px); }
+
+.walk { display: flex; gap: 22px; }
+.walk button { padding: 10px 0; background: none; border: none; font-weight: 600; cursor: pointer; }
+.walk button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.walk button:disabled { opacity: 0.45; cursor: default; text-decoration: none; }
+
+.about-text .btn { margin-top: 22px; }
 
 /* ===== PROJETS ===== */
 .projects-title { padding: 96px var(--side) 0; }
@@ -742,7 +881,7 @@ a.contact-item:hover p { text-decoration: underline; }
 /* ===== MOINS D'ANIMATIONS (réglage du visiteur) ===== */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .project-shots, .project-phone img, .tile-site img { transition: none; }
+    .project-shots, .project-phone img, .shop-awning, .shop-shutter, .shop-closed span { transition: none; }
     .project-shots:hover .shot-long { object-position: 50% 0; }
 }
 
@@ -766,11 +905,9 @@ a.contact-item:hover p { text-decoration: underline; }
     .navbar.active { display: flex; }
     .navbar a { align-self: flex-start; padding: 10px 0; font-size: 1.1rem; }
 
-    .home { grid-template-columns: 1fr; min-height: 0; }
-    .home-content { padding: 56px var(--side); }
-    .home-index { grid-template-rows: auto; }
-    .tile { min-height: 80px; }
-    .tile-site { min-height: 260px; }
+    .home { min-height: 0; }
+    .home-content { grid-template-columns: 1fr; padding-top: 36px; }
+    .home-index { padding-top: 3.4em; font-size: 15px; }
 
     /* La capture passe sous le texte, sur presque toute la largeur */
     .project,
@@ -798,12 +935,8 @@ a.contact-item:hover p { text-decoration: underline; }
 }
 
 @media (max-width: 640px) {
-    .home-content { padding-block: 44px; }
-    .cv-link { display: flex; }
-    .home-index { grid-template-columns: repeat(6, 1fr); }
-    .tile { grid-column: span 2; padding: 12px 10px; font-size: 0.78rem; }
-    .tile-site { grid-column: span 3; padding: 14px; min-height: 170px; font-size: 1.05rem; }
-    .tile-site img { top: 66px; left: 14px; }
+    .home-content { padding-top: 26px; }
+    .home-index { padding-top: 2.6em; font-size: 14px; }
 
     .project-mobile { border-width: 3px; border-radius: 12px; }
 

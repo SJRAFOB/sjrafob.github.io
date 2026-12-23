@@ -13,11 +13,17 @@ const en = {
 
     // Accueil
     home_title: "Web & Mobile Developer",
-    home_text: "Software Engineering graduate, I build online shops, booking websites and mobile apps with JavaScript, PHP, Next.js and Flutter/Firebase. Based in Ibadan, Nigeria.",
+    home_text: "I build online shops, booking websites and mobile apps for businesses. Software Engineering graduate, based in Ibadan, Nigeria.",
     cv_title: "My CV",
-    cv_hint: "Open the PDF, 1 page",
+    about_cv: "View my CV (PDF, 1 page)",
     home_btn_projects: "View my projects",
     home_btn_contact: "Contact me",
+    shop_open: "Open",
+    shop_wip: "In progress",
+    shop_free: "And yours?",
+    shop_free_text: "Your business can open here",
+    walk_back: "Go back",
+    walk_on: "Walk down the street",
 
     // À propos
     about_heading: "Who am I?",
@@ -158,7 +164,9 @@ function setLanguage(lang) {
     });
 
     // Le CV s'ouvre dans la langue choisie
-    document.querySelector('#cv-link').href = 'cv/CV-Rohees-SUBERU-' + lang.toUpperCase() + '.pdf';
+    document.querySelectorAll('.cv-link').forEach(link => {
+        link.href = 'cv/CV-Rohees-SUBERU-' + lang.toUpperCase() + '.pdf';
+    });
 
     // Met à jour la langue de la page et le titre de l'onglet
     document.documentElement.lang = lang;
@@ -302,3 +310,46 @@ filters.forEach(btn => {
 document.querySelectorAll('.home-index a, .service-list a').forEach(link => {
     link.addEventListener('click', () => showFamily('all'));
 });
+
+
+/* =========================================================
+   10. LA RUE DE L'ACCUEIL
+   ========================================================= */
+const street = document.querySelector('#street');
+const walkBack = document.querySelector('#walk-back');
+const walkOn = document.querySelector('#walk-on');
+
+// Avance ou recule de deux boutiques
+function walk(direction) {
+    const shopWidth = street.querySelector('.shop').offsetWidth;
+    street.scrollBy({ left: direction * shopWidth * 2, behavior: lessMotion ? 'auto' : 'smooth' });
+}
+
+walkBack.addEventListener('click', () => walk(-1));
+walkOn.addEventListener('click', () => walk(1));
+
+// Au bout de la rue, le bouton ne sert plus
+function updateWalk() {
+    walkBack.disabled = street.scrollLeft < 5;
+    walkOn.disabled = street.scrollLeft + street.clientWidth > street.scrollWidth - 5;
+}
+
+street.addEventListener('scroll', updateWalk);
+window.addEventListener('resize', updateWalk);
+updateWalk();
+
+// Le rideau de chaque boutique se lève quand on arrive devant
+if (!lessMotion) {
+    const shops = street.querySelectorAll('.shop:not(.shop-free)');
+    shops.forEach(shop => shop.classList.add('closed'));
+
+    const shopObserver = new IntersectionObserver((entries) => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+            entry.target.style.setProperty('--wait', i * 0.12 + 's');   // l'une après l'autre
+            entry.target.classList.remove('closed');
+            shopObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.2 });
+
+    shops.forEach(shop => shopObserver.observe(shop));
+}
