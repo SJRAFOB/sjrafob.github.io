@@ -27,8 +27,9 @@ const en = {
 
     // À propos
     about_heading: "Who am I?",
-    about_p1: "I'm a passionate developer with a degree in Computer Science (Software Engineering) from HEC Biétry (Abidjan). I love turning an idea into a real application that is useful and pleasant to use.",
-    about_p2: "Now based in Ibadan, I'm continuing my web development training at NIIT while building ELECTROMANIA, the e-commerce app for my own shop, and websites for businesses in Abidjan and Grand-Bassam. I speak French and English fluently.",
+    about_p1: "Before building online shops, I worked in a real one. From 2022 to 2026, during school holidays, I sold electronics and accessories in Abidjan, and helped run the store and its online sales. That store then asked me to build its online shop: S.E.A.",
+    about_p2: "So when I build a website, I think of two people: the one who buys, and the one who runs the shop. I'm in that position too, with ELECTROMANIA, my own shop, whose app I'm developing.",
+    about_p3: "I hold a degree in Computer Science (Software Engineering) from HEC Biétry (Abidjan). I now live in Ibadan, where I'm training in web development at NIIT. I work in French and English.",
     stat_years: "Years studying computer science",
     stat_projects: "Projects showcased",
     stat_thesis: "Final thesis grade",

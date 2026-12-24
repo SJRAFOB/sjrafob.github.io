@@ -534,6 +534,29 @@ h1, h2, h3, h4 {
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Petit projet : une bande plus basse, ou deux côte à côte dans .project-pair */
+.project.small { grid-template-columns: 1fr 40vw; min-height: 0; }
+.project.small.flip { grid-template-columns: 40vw 1fr; }
+.project.small .project-text { padding-block: 44px; }
+.project.small h4 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+.project.small .project-desc { max-width: 52ch; margin-top: 12px; font-size: 1.02rem; }
+.project.small .project-links { margin-top: 22px; }
+.project.small .project-shot { border-radius: 0; }
+.project.small .project-phone img { height: 340px; margin-top: 40px; width: min(250px, 70%); }
+
+.project-pair { display: grid; grid-template-columns: 1fr 1fr; }
+
+.project-pair .project.small {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;       /* la capture en haut, le texte dessous */
+    align-items: start;
+}
+
+.project-pair .project-shots { order: -1; }
+.project-pair .project-shot { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; }
+.project-pair .project:first-child .project-text { padding-right: 48px; }
+.project-pair .project:last-child .project-text { padding-left: 48px; padding-right: var(--side); }
+
 /* Position de départ, posée par le JS : la capture est un peu décalée */
 .project.away .project-shots { transform: translateX(14%); }
 .project.away.flip .project-shots { transform: translateX(-14%); }
@@ -925,6 +948,14 @@ a.contact-item:hover p { text-decoration: underline; }
     .project.flip .project-mobile { right: calc(14px - 10vw); }
     .project-phone img { height: 480px; margin-top: 0; }
 
+    /* Petits projets : la capture en haut, sur toute la largeur */
+    .project.small,
+    .project.small.flip { grid-template-columns: 1fr; }
+    .project.small .project-shots { order: -1; width: 100%; margin: 0; }
+    .project.small .project-shot { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; }
+    .project.small .project-text { padding: 32px var(--side) 40px; }
+    .project.small .project-phone img { margin-top: 0; }
+
     .about-intro { grid-template-columns: 260px 1fr; gap: 32px; }
 
     .service-list li { grid-template-columns: 1fr; }
@@ -935,6 +966,10 @@ a.contact-item:hover p { text-decoration: underline; }
 }
 
 @media (max-width: 640px) {
+    .project-pair { grid-template-columns: 1fr; }
+    .project-pair .project:first-child .project-text,
+    .project-pair .project:last-child .project-text { padding-inline: var(--side); }
+
     .home-content { padding-top: 26px; }
     .home-index { padding-top: 2.6em; font-size: 14px; }
 

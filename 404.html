@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page introuvable | Rohees SUBERU</title>
+    <meta name="robots" content="noindex">
+    <meta name="author" content="SJRAFOB">
+
+    <!-- Les adresses commencent par / : cette page s'affiche à n'importe quelle adresse du site -->
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/projets/projet.css">
+    <style>
+        .lost-text { display: grid; justify-items: start; gap: 18px; padding: 48px var(--side) 40px; }
+        .lost-text h1 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; letter-spacing: -0.025em; }
+        .lost-text p { max-width: 46ch; font-size: 1.15rem; }
+        .lost-street { margin-top: auto; padding-top: 1em; display: flex; justify-content: center; font-size: clamp(11px, 1.85vh, 17px); }
+        .lost-street .shop { --bg: #f3f5fc; --btn: #1f3fae; }
+    </style>
+</head>
+<body>
+
+    <header class="header over-sky">
+        <a href="/" class="logo">Rohees</a>
+        <div class="header-actions">
+            <button type="button" class="theme-btn" id="theme-btn" aria-label="Mode sombre" aria-pressed="false" data-en-label="Dark mode">
+                <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.7 14.6A9 9 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6z"/></svg>
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            </button>
+            <button type="button" class="lang-btn" id="lang-btn">EN</button>
+        </div>
+    </header>
+
+    <main class="home">
+        <div class="lost-text">
+            <h1 data-en="This shop is closed">Cette boutique est fermée</h1>
+            <p data-en="The page you are looking for doesn't exist, or it has moved. The other shops are open.">La page que vous cherchez n'existe pas, ou elle a changé d'adresse. Les autres boutiques sont ouvertes.</p>
+            <div class="home-buttons">
+                <a href="/" class="btn btn-primary" data-en="Back to the street">Retourner dans la rue</a>
+                <a href="/#projects" class="btn btn-outline" data-en="View my projects">Voir mes projets</a>
+            </div>
+        </div>
+
+        <div class="lost-street" aria-hidden="true">
+            <div class="shop arch">
+                <span class="shop-sign">404</span>
+                <span class="shop-closed"><span data-en="Closed">Fermé</span></span>
+            </div>
+        </div>
+        <div class="pavement"></div>
+    </main>
+
+    <footer class="footer">
+        <a href="/" class="logo">Rohees</a>
+        <a href="/#contact" class="btn case-contact" data-en="Contact me">Me contacter</a>
+        <p class="footer-copy">© <span id="year">2026</span> Rohees SUBERU. <span data-en="All rights reserved.">Tous droits réservés.</span></p>
+        <p class="footer-credit">
+            <span data-en="Website by">Site réalisé par</span>
+            <a href="https://sjrafob.github.io" target="_blank" rel="noopener">SJRAFOB</a>
+        </p>
+    </footer>
+
+    <script src="/projets/projet.js"></script>
+</body>
+</html>
