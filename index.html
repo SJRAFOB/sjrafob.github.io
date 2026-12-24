@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <!-- La rue défile de gauche à droite. Toits : arch, step, gable (plat par défaut) -->
+        <!-- La rue défile sans fin (voir script.js). Toits : arch, step, gable (plat par défaut) -->
         <nav class="home-index" id="street" aria-label="Projets" data-i18n-label="nav_projects">
             <a href="#sea" class="shop c-sea">
                 <span class="shop-sign">S.E.A</span>
@@ -164,8 +164,9 @@
                 <a href="https://wa.me/2348060789922" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
             </div>
             <div class="walk">
-                <button type="button" id="walk-back" data-i18n="walk_back" disabled>Reculer</button>
-                <button type="button" id="walk-on" data-i18n="walk_on">Avancer dans la rue</button>
+                <button type="button" id="walk-back" data-i18n="walk_back">Reculer</button>
+                <button type="button" id="walk-pause"><span data-i18n="walk_pause">Pause</span><span data-i18n="walk_play" hidden>Reprendre</span></button>
+                <button type="button" id="walk-on" data-i18n="walk_on">Avancer</button>
             </div>
         </div>
     </section>

@@ -22,8 +22,10 @@ const en = {
     shop_wip: "In progress",
     shop_free: "And yours?",
     shop_free_text: "Your business can open here",
-    walk_back: "Go back",
-    walk_on: "Walk down the street",
+    walk_back: "Back",
+    walk_on: "Forward",
+    walk_pause: "Pause",
+    walk_play: "Resume",
 
     // À propos
     about_heading: "Who am I?",
@@ -308,49 +310,140 @@ filters.forEach(btn => {
 });
 
 // Un raccourci peut viser un projet caché : on réaffiche tout avant d'y aller
-document.querySelectorAll('.home-index a, .service-list a').forEach(link => {
-    link.addEventListener('click', () => showFamily('all'));
+document.addEventListener('click', event => {
+    if (event.target.closest('.home-index a, .service-list a')) showFamily('all');
 });
 
 
 /* =========================================================
-   10. LA RUE DE L'ACCUEIL
+   10. LA RUE DE L'ACCUEIL : ELLE DÉFILE SANS FIN
    ========================================================= */
 const street = document.querySelector('#street');
-const walkBack = document.querySelector('#walk-back');
-const walkOn = document.querySelector('#walk-on');
+const walkPause = document.querySelector('#walk-pause');
+const shops = [...street.children];
+const SPEED = 45;               // pixels par seconde
+
+// Des copies de la rue avant et après : on ne voit jamais le bout.
+// Elles sont ignorées au clavier et par les lecteurs d'écran.
+function copyStreet() {
+    return shops.map(shop => {
+        const copy = shop.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.tabIndex = -1;
+        return copy;
+    });
+}
+
+street.prepend(...copyStreet());
+street.append(...copyStreet(), ...copyStreet());
+street.classList.add('endless');
+
+let loopWidth = 0;              // largeur d'une rue complète
+let start = 0;                  // position où la première boutique est alignée sur le texte
+let position = 0;               // position actuelle, avec les décimales
+let toWalk = 0;                 // distance demandée avec Avancer ou Reculer
+let paused = lessMotion;        // choix du visiteur
+let visible = true;             // la rue est à l'écran
+let touchedAt = -Infinity;      // dernier geste du doigt ou de la molette
+let lastTime = 0;
+
+function measureStreet() {
+    const progress = loopWidth ? (position - start) / loopWidth : 0;
+    loopWidth = shops[0].offsetLeft - street.firstElementChild.offsetLeft;
+    start = loopWidth - parseFloat(getComputedStyle(document.querySelector('.home-content')).paddingLeft);
+    position = start + progress * loopWidth;
+    street.scrollLeft = position;
+}
+
+// Une rue plus loin, l'image est la même : on revient en arrière sans que ça se voie
+function wrap(x) {
+    if (x < start - 1) return x + loopWidth;
+    if (x >= start + loopWidth) return x - loopWidth;
+    return x;
+}
+
+function moveStreet(time) {
+    const seconds = Math.min((time - lastTime) / 1000, 0.1);
+    lastTime = time;
+
+    // Le visiteur a fait défiler lui-même : on repart de là où il est
+    if (Math.abs(street.scrollLeft - position) > 2) position = street.scrollLeft;
+
+    const step = toWalk * Math.min(seconds * 6, 1);
+    toWalk = Math.abs(toWalk) < 1 ? 0 : toWalk - step;
+
+    // Au clavier, la boutique choisie est toujours entière à l'écran
+    const focused = street.querySelector(':focus-visible');
+    if (focused) {
+        const box = focused.getBoundingClientRect();
+        if (box.left < 0 || box.right > street.clientWidth) {
+            position += box.left - (loopWidth - start);
+            street.scrollLeft = position;
+        }
+    }
+
+    // La rue attend pendant qu'on regarde ou qu'on touche une boutique
+    const busy = focused || street.matches(':hover') || time - touchedAt < 2000;
+    const next = wrap(position + step + (paused || busy ? 0 : SPEED * seconds));
+
+    if (next !== position) {
+        position = next;
+        street.scrollLeft = position;
+    }
+    if (visible) requestAnimationFrame(moveStreet);
+}
 
 // Avance ou recule de deux boutiques
 function walk(direction) {
-    const shopWidth = street.querySelector('.shop').offsetWidth;
-    street.scrollBy({ left: direction * shopWidth * 2, behavior: lessMotion ? 'auto' : 'smooth' });
+    toWalk += direction * shops[0].offsetWidth * 2;
 }
 
-walkBack.addEventListener('click', () => walk(-1));
-walkOn.addEventListener('click', () => walk(1));
+document.querySelector('#walk-back').addEventListener('click', () => walk(-1));
+document.querySelector('#walk-on').addEventListener('click', () => walk(1));
 
-// Au bout de la rue, le bouton ne sert plus
-function updateWalk() {
-    walkBack.disabled = street.scrollLeft < 5;
-    walkOn.disabled = street.scrollLeft + street.clientWidth > street.scrollWidth - 5;
+function showPause() {
+    walkPause.children[0].hidden = paused;      // « Pause »
+    walkPause.children[1].hidden = !paused;     // « Reprendre »
 }
 
-street.addEventListener('scroll', updateWalk);
-window.addEventListener('resize', updateWalk);
-updateWalk();
+walkPause.addEventListener('click', () => {
+    paused = !paused;
+    showPause();
+});
+
+['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(type => {
+    street.addEventListener(type, () => { touchedAt = performance.now(); }, { passive: true });
+});
+
+window.addEventListener('resize', measureStreet);
+measureStreet();
+showPause();
+
+// Hors de l'écran, la rue s'arrête pour économiser la batterie
+new IntersectionObserver(([entry]) => {
+    const wasVisible = visible;
+    visible = entry.isIntersecting;
+    if (visible && !wasVisible) requestAnimationFrame(moveStreet);
+}).observe(street);
+requestAnimationFrame(moveStreet);
 
 // Le rideau de chaque boutique se lève quand on arrive devant
 if (!lessMotion) {
-    const shops = street.querySelectorAll('.shop:not(.shop-free)');
-    shops.forEach(shop => shop.classList.add('closed'));
+    const all = [...street.children];
+    const real = all.filter(shop => !shop.classList.contains('shop-free'));
+    real.forEach(shop => shop.classList.add('closed'));
 
     const shopObserver = new IntersectionObserver((entries) => {
         entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
-            entry.target.style.setProperty('--wait', i * 0.12 + 's');   // l'une après l'autre
-            entry.target.classList.remove('closed');
-            shopObserver.unobserve(entry.target);
+            // La boutique et ses copies s'ouvrent ensemble
+            const place = all.indexOf(entry.target) % shops.length;
+            real.filter(shop => all.indexOf(shop) % shops.length === place).forEach(shop => {
+                shop.style.setProperty('--wait', i * 0.12 + 's');   // l'une après l'autre
+                shop.classList.remove('closed');
+                shopObserver.unobserve(shop);
+            });
         });
     }, { threshold: 0.2 });
 
-    shops.forEach(shop => shopObserver.observe(shop));
+    real.forEach(shop => shopObserver.observe(shop));
 }
