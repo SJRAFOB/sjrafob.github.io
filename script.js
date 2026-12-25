@@ -342,6 +342,7 @@ let loopWidth = 0;              // largeur d'une rue complète
 let start = 0;                  // position où la première boutique est alignée sur le texte
 let position = 0;               // position actuelle, avec les décimales
 let toWalk = 0;                 // distance demandée avec Avancer ou Reculer
+const hasMouse = window.matchMedia('(hover: hover)').matches;
 let paused = lessMotion;        // choix du visiteur
 let visible = true;             // la rue est à l'écran
 let touchedAt = -Infinity;      // dernier geste du doigt ou de la molette
@@ -383,7 +384,7 @@ function moveStreet(time) {
     }
 
     // La rue attend pendant qu'on regarde ou qu'on touche une boutique
-    const busy = focused || street.matches(':hover') || time - touchedAt < 2000;
+    const busy = focused || (hasMouse && street.matches(':hover')) || time - touchedAt < 2000;
     const next = wrap(position + step + (paused || busy ? 0 : SPEED * seconds));
 
     if (next !== position) {

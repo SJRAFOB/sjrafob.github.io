@@ -1,6 +1,5 @@
 /* ===== PAGES DÉTAILLÉES (en plus de style.css) ===== */
 .back-link { font-weight: 600; color: var(--accent); }
-.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ===== PRÉSENTATION : la bande a la couleur du projet ===== */
 .case-hero {
@@ -100,11 +99,17 @@
     color: var(--btn);
 }
 
-.case-next:hover strong { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
 .case-next:focus-visible { outline-offset: -8px; }
 
 .case-contact { --btn: #ffffff; --btn-text: var(--night); color: var(--white); }
-.case-contact:hover { background: var(--white); color: var(--night); }
+
+/* ===== SURVOL : seulement avec une souris =====
+   Sur un écran tactile, un bouton resterait « allumé » après l'appui. */
+@media (hover: hover) {
+    .back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .case-next:hover strong { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
+    .case-contact:hover { background: var(--white); color: var(--night); }
+}
 
 /* ===== TABLETTE ET TÉLÉPHONE ===== */
 @media (max-width: 900px) {
